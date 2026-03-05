@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PowerFit Gym | Aurangabad's Premier Fitness Center</title>
+    
+    <!-- Google Fonts for Aggressive/Modern Look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-red: #ff0000;
+            --dark-red: #cc0000;
+            --bg-black: #0a0a0a;
+            --bg-dark-grey: #141414;
+            --text-white: #ffffff;
+            --text-grey: #b3b3b3;
+            --font-heading: 'Oswald', sans-serif;
+            --font-body: 'Roboto', sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-black);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-red {
+            color: var(--primary-red);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid var(--primary-red);
+            background: transparent;
+            color: var(--text-white);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: var(--primary-red);
+            color: var(--text-white);
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+        }
+
+        .btn-fill {
+            background: var(--primary-red);
+            color: var(--text-white);
+        }
+
+        .btn-fill:hover {
+            background: var(--dark-red);
+            border-color: var(--dark-red);
+        }
+
+        /* Section Headers */
+        .section-header {
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .section-header h2 span {
+            color: var(--primary-red);
+        }
+
+        .section-header p {
+            color: var(--text-grey);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media 
+(max-width: 768px) {
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+            .section-padding {
+                padding: 50px 0;
+            }
+        }
+   </style>
+</head>
+<body>
+    <!-- NAVBAR SECTION -->
+    <header id="navbar">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <a href="#">Power<span class="text-red">Fit</span></a>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#plans">Plans</a></li>
+                    <li><a href="#trainers">Trainers</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="nav-btn">
+                    <a href="#plans" class="btn btn-fill">Join Now</a>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="overlay"></div>
+        <div class="container hero-content">
+            <h1 class="hero-title">Forge Your <span class="text-red">Legacy</span></h1>
+            <p class="hero-subtitle">Aurangabad's Most Aggressive & Premium Fitness Center. <br>Transform Your Body, Train Your Mind.</p>
+            <div class="hero-btns">
+                <a href="#plans" class="btn btn-fill">Get Started</a>
+                <a href="#about" class="btn">Learn More</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <h3>500+</h3>
+                    <p>Members</p>
+                </div>
+                <div class="stat-item">
+                    <h3>20+</h3>
+                    <p>Trainers</p>
+                </div>
+                <div class="stat-item">
+                    <h3>50+</h3>
+                    <p>Equipment</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CSS FOR NAVBAR & HERO -->
+    <style>
+        /* --- NAVBAR STYLES --- */
+        #navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid rgba(255, 0, 0, 0.1);
+            transition: var(--transition);
+            padding: 15px 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-white);
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-grey);
+            text-transform: uppercase;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-red);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary-red);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-btn .btn {
+            padding: 10px 20px;
+            font-size: 0.9rem;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-white);
+            transition: var(--transition);
+        }
+
+        /* --- HERO SECTION STYLES --- */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+<style>
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(0,0,0,0.9) 0%, rgba(20,20,20,0.8) 100%);
+    z-index: 1;
+}
+</style>
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose <span class="text-red">PowerFit</span></h2>
+                <p>We provide the best environment for your fitness journey in Aurangabad.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=800&auto=format&fit=crop" alt="Gym Interior">
+                </div>
+                <div class="about-content">
+                    <h3>Train Like A <span class="text-red">Champion</span></h3>
+                    <p>At PowerFit Gym, we don't just build bodies; we build character. Our facility is equipped with state-of-the-art machinery and a dedicated team of professionals ready to push your limits.</p>
+                    <ul class="about-features">
+                        <li><i class="fas fa-check-circle text-red"></i> Modern Cardio & Weight Equipment</li>
+                        <li><i class="fas fa-check-circle text-red"></i> Expert Personal Trainers</li>
+                        <li><i class="fas fa-check-circle text-red"></i> 24/7 Access for Members</li>
+                        <li><i class="fas fa-check-circle text-red"></i> Clean & Hygienic Environment</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-fill">Visit Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEMBERSHIP PLANS SECTION -->
+    <section id="plans" class="section-padding" style="background-color: var(--bg-dark-grey);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our <span class="text-red">Membership</span> Plans</h2>
+                <p>Choose the plan that fits your fitness goals.</p>
+            </div>
+            <div class="plans-grid">
+                <!-- Plan 1 -->
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <h3>Basic</h3>
+                        <div class="price">₹999<span>/mo</span></div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Gym Access</li>
+                        <li><i class="fas fa-check"></i> Free Weights</li>
+                        <li><i class="fas fa-check"></i> Locker Facility</li>
+                        <li><i class="fas fa-times" style="color: #555;"></i> Personal Trainer</li>
+                        <li><i class="fas fa-times" style="color: #555;"></i> Group Classes</li>
+                    </ul>
+                    <a href="#contact" class="btn">Choose Plan</a>
+                </div>
+                <!-- Plan 2 (Featured) -->
+                <div class="plan-card featured">
+                    <div class="plan-badge">Most Popular</div>
+                    <div class="plan-header">
+                        <h3>Pro</h3>
+                        <div class="price">₹1999<span>/mo</span></div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> 24/7 Gym Access</li>
+                        <li><i class="fas fa-check"></i> All Equipment</li>
+                        <li><i class="fas fa-check"></i> Locker & Shower</li>
+                        <li><i class="fas fa-check"></i> 2 Personal Sessions</li>
+                        <li><i class="fas fa-check"></i> Diet Plan</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-fill">Choose Plan</a>
+                </div>
+                <!-- Plan 3 -->
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <h3>Elite</h3>
+                        <div class="price">₹2999<span>/mo</span></div>
+                    </div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Unlimited Access</li>
+                        <li><i class="fas fa-check"></i> Premium Equipment</li>
+                        <li><i class="fas fa-check"></i> VIP Locker</li>
+                        <li><i class="fas fa-check"></i> Unlimited Personal Training</li>
+                        <li><i class="fas fa-check"></i> Group Classes & Sauna</li>
+                    </ul>
+                    <a href="#contact" class="btn">Choose Plan</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CSS FOR ABOUT & PLANS -->
+    <style>
+        /* --- ABOUT SECTION STYLES --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image img {
+            border-radius: 5px;
+            box-shadow: 10px 10px 0px var(--primary-red);
+            transition: var(--transition);
+        }
+
+        .about-image img:hover {
+            transform: translate(-5px, -5px);
+            box-shadow: 15px 15px 0px var(--primary-red);
+        }
+
+        .about-content h3 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .about-content p {
+            color: var(--text-grey);
+            margin-bottom: 30px;
+        }
+
+        .about-features li {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- PLANS SECTION STYLES --- */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .plan-card {
+            background: var(--bg-black);
+            padding: 40px;
+            border: 1px solid #333;
+            border-radius: 10px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .plan-card:hover {
+            border-color: var(--primary-red);
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.1);
+        }
+
+        .plan-card.featured {
+            border-color: var(--primary-red);
+            background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-red);
+            padding: 5px 15px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 20px;
+        }
+
+        .plan-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-red);
+            margin-bottom: 30px;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--text-grey);
+        }
+
+        .plan-features {
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .plan-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #222;
+            color: var(--text-grey);
+        }
+
+        .plan-features li i {
+            margin-right: 10px;
+        }
+
+        .plan-features .fa-check {
+            color: var(--primary-red);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-image {
+                order: -1;
+            }
+            .about-content h3 {
+                font-size: 2rem;
+            }
+            .nav-links {
+                display: none; /* Will be handled by JS in Part 5 */
+            }
+            .hamburger {
+                display: flex;
+            }
+        }
+    </style>
+    <!-- TRAINERS SECTION -->
+    <section id="trainers" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meet Our <span class="text-red">Trainers</span></h2>
+                <p>Expert coaches ready to guide your fitness journey.</p>
+            </div>
+            <div class="trainers-grid">
+                <!-- Trainer 1 -->
+                <div class="trainer-card">
+                    <div class="trainer-img">
+                        <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?q=80&w=400&auto=format&fit=crop" alt="Trainer 1">
+                        <div class="trainer-overlay">
+                            <div class="social-icons">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="trainer-info">
+                        <h3>Alex Stone</h3>
+                        <p>Bodybuilding Coach</p>
+                    </div>
+                </div>
+                <!-- Trainer 2 -->
+                <div class="trainer-card">
+                    <div class="trainer-img">
+                        <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?q=80&w=400&auto=format&fit=crop" alt="Trainer 2">
+                        <div class="trainer-overlay">
+                            <div class="social-icons">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="trainer-info">
+                        <h3>Sarah Connor</h3>
+                        <p>Yoga & Cardio</p>
+                    </div>
+                </div>
+                <!-- Trainer 3 -->
+                <div class="trainer-card">
+                    <div class="trainer-img">
+                        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=400&auto=format&fit=crop" alt="Trainer 3">
+                        <div class="trainer-overlay">
+                            <div class="social-icons">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="trainer-info">
+                        <h3>Mike Tyson</h3>
+                        <p>Strength & Conditioning</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="section-padding" style="background-color: var(--bg-dark-grey);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our <span class="text-red">Gallery</span></h2>
+                <p>A glimpse into the PowerFit experience.</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=600&auto=format&fit=crop" alt="Gym 1">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=600&auto=format&fit=crop" alt="Gym 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=600&auto=format&fit=crop" alt="Gym 3">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1534367507873-d2d7e24c797f?q=80&w=600&auto=format&fit=crop" alt="Gym 4">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?q=80&w=600&auto=format&fit=crop" alt="Gym 5">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?q=80&w=600&auto=format&fit=crop" alt="Gym 6">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CSS FOR TRAINERS & GALLERY -->
+    <style>
+        /* --- TRAINERS SECTION STYLES --- */
+        .trainers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .trainer-card {
+            background: var(--bg-black);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #333;
+            transition: var(--transition);
+        }
+
+        .trainer-card:hover {
+            border-color: var(--primary-red);
+            transform: translateY(-5px);
+        }
+
+        .trainer-img {
+            position: relative;
+            overflow: hidden;
+            height: 350px;
+        }
+
+        .trainer-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+     <style>
+.trainer-card:hover .trainer-img img {
+    transform: scale(1.1);
+    transition: var(--transition);
+}
+</style>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="section-padding">
+    ...
+</section>
+        <div class="container">
+            <div class="section-header">
+                <h2>Get In <span class="text-red">Touch</span></h2>
+                <p>Ready to start your journey? Contact us today.</p>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt text-red"></i>
+                        <div>
+                            <h4>Location</h4>
+                            <p>123 Fitness Street, Aurangabad, Maharashtra</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone text-red"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+91 98765 43210</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope text-red"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@powerfitgym.com</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock text-red"></i>
+                        <div>
+                            <h4>Opening Hours</h4>
+                            <p>Mon - Sat: 6:00 AM - 10:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <input type="tel" placeholder="Your Phone" required>
+                    <textarea rows="5" placeholder="Your Message" required></textarea>
+                    <button type="submit" class="btn btn-fill">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>Power<span class="text-red">Fit</span></h2>
+                    <p>Building Champions in Aurangabad Since 2020.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#plans">Plans</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 PowerFit Gym. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FLOATING BUTTON -->
+    <a href="https://wa.me/919876543210" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Mobile Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        const links = document.querySelectorAll('.nav-links li');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('toggle');
+        });
+
+        // Close mobile menu when clicking a link
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.classList.remove('toggle');
+            });
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('#navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(10, 10, 10, 1)';
+                navbar.style.padding = '10px 0';
+            } else {
+                navbar.style.background = 'rgba(10, 10, 10, 0.95)';
+                navbar.style.padding = '15px 0';
+            }
+        });
+
+        // Form Submission (Demo)
+        const contactForm = document.querySelector('.contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for contacting PowerFit Gym! We will get back to you soon.');
+            contactForm.reset();
+        });
+
+        // Smooth Scroll for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+    <!-- CSS FOR CONTACT, FOOTER & WHATSAPP -->
+    <style>
+        /* --- CONTACT SECTION STYLES --- */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .info-item i {
+            font-size: 1.5rem;
+            color: var(--primary-red);
+        }
+
+        .info-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .info-item p {
+            color: var(--text-grey);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 15px;
+            background: var(--bg-dark-grey);
+            border: 1px solid #333;
+            color: var(--text-white);
+            font-family: var(--font-body);
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary-red);
+        }
+
+        /* --- FOOTER STYLES --- */
+        .footer {
+            background: var(--bg-dark-grey);
+            padding: 60px 0 20px;
+            border-top: 1px solid #333;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo p {
+            color: var(--text-grey);
+        }
+
+        .footer-links h4,
+        .footer-social h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: var(--text-grey);
+            transition: var(--transition);
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--primary-red);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background: var(--primary-red);
+            color: var(--text-white);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: var(--text-grey);
+        }
+
+        /* --- WHATSAPP BUTTON STYLES --- */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1001;
+            transition: var(--transition);
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .social-icons {
+                justify-content: center;
+            }
+            .whatsapp-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 25px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</body>
+</html>
+
+        
